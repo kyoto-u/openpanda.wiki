@@ -2,6 +2,18 @@ Welcome to the openpanda wiki!
 
 # PandA ノウハウ
 
+## ビルドオプション
+- `-o` オプションを付加するとオフラインでビルドが行われます．
+- `-Dmaven.test.skip=true` オプションはテストをスキップしビルド時間が多少短くなります．
+- コンパイルに失敗する場合 `Dsakai.cleanup=true` を付加するとうまくいくことがあります．
+- `-Dsakai.skin.source=PandA-skin-12` オプションはカスタムスキンを使用する場合に必要です．`PandA-skin-12` は作成したスキン名で置き換えてください．
+- `-Dsakai.skin.customization.file=./src/PandA-skin-12/sass/_customization.scss` オプションもカスタムスキンを使用する場合に使用することがあります．これは別の `_customization.scss` を使う場合に使用します．
+
+以上のオプションは例えば以下のように指定します．
+```
+mvn -o clean install sakai:deploy -DskipTests=true -Dmaven.tomcat.home=$CATALINA_HOME -Dsakai.home=$CATALINA_HOME/sakai -Dsakai.skin.source=PandA-skin-12
+```
+
 ## カスタムスキンの作成
 Sakai 12 ではデフォルトスキン(Morpheus)のディレクトリは `sakai/library/src/morpheus-master` です．
 例えば `PandA-skin` という名前のカスタムスキンを作成したい場合， `morpheus-master` を `PnadA-skin` という名前でコピーします．
