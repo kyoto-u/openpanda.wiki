@@ -7,6 +7,7 @@ Welcome to the openpanda wiki!
 翻訳元のファイルが `*.properties` のとき，その日本語への翻訳ファイルは `*_ja.properties` です．
 `*_ja.properties` ファイルではユニコードエスケープで表された翻訳文が記述されています．
 これを実際の日本語に変換するために例えば `native2ascii` コマンドを使うことができます．
+以下の例では変換結果が標準出力に出力されます．
 ```
 $ native2ascii -reverse [翻訳リソース]_ja.properties
 ```
@@ -19,6 +20,7 @@ $ native2ascii
 ```
 とします．
 Sakai の翻訳は [Transifex](https://www.transifex.com/apereo/sakai-trunk/dashboard/) で行われています．
+Transifex を用いた翻訳ファイルの適用は [[こちら|Transifex を使って翻訳]] をご覧ください．
 
 ## ビルドオプション
 - `-o` オプションを付加するとオフラインでビルドが行われます．
