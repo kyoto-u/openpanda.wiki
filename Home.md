@@ -5,7 +5,19 @@ Welcome to the openpanda wiki!
 ## 翻訳
 翻訳は `.properties` ファイルを変更することで行うことができます．
 翻訳元のファイルが `*.properties` のとき，その日本語への翻訳ファイルは `*_ja.properties` です．
-`*_ja.properties` ファイルの
+`*_ja.properties` ファイルではユニコードエスケープで表された翻訳文が記述されています．
+これを実際の日本語に変換するために例えば `native2ascii` コマンドを使うことができます．
+```
+$ native2ascii -reverse [翻訳リソース]_ja.properties
+```
+逆に日本語（utf-8 文字列)をユニコードエスケープに変換するためには
+```
+$ native2ascii
+翻訳したい文字列を入力
+\u7ffb\u8a33\u3057\u305f\u3044\u6587\u5b57\u5217\u3092\u5165\u529b
+[Ctrl] + D
+```
+とします．
 Sakai の翻訳は [Transifex](https://www.transifex.com/apereo/sakai-trunk/dashboard/) で行われています．
 
 ## ビルドオプション
