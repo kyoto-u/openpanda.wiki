@@ -32,3 +32,25 @@ Transifex と自分の PC 間で翻訳ファイルをやり取りするため
 $ pip install transifex -client
 $ pip install -upgrade transifex -client
 ```
+
+## 初期設定
+tx の初期化を以下のように行います
+```
+$ tx init
+Transifex instance [https://www.transifex.com]: #何も入力しない
+Creating skelton ...
+Creating config file ...
+No configuration file found.
+No entry found for host https://transifex.com. Creating...
+Please enter your transifex username: #transifexのユーザ名を入力
+Password: #パスワードを入力
+Updating /home/username/.transifex file...
+Done
+```
+このとき入力した情報は暗号化されずに ~/.transifex に保存されます．
+
+次にプロジェクトに対して l10n ツールで初期化を行います．
+l10n ディレクトリの下に移動し次のコマンドを実行します．
+```
+$ python tmx.py init
+```
