@@ -2,6 +2,12 @@ Welcome to the openpanda wiki!
 
 # PandA ノウハウ
 
+## 翻訳
+翻訳は `.properties` ファイルを変更することで行うことができます．
+翻訳元のファイルが `*.properties` のとき，その日本語への翻訳ファイルは `*_ja.properties` です．
+`*_ja.properties` ファイルの
+Sakai の翻訳は [Transifex](https://www.transifex.com/apereo/sakai-trunk/dashboard/) で行われています．
+
 ## ビルドオプション
 - `-o` オプションを付加するとオフラインでビルドが行われます．
 - `-Dmaven.test.skip=true` オプションはテストをスキップしビルド時間が多少短くなります．
