@@ -65,3 +65,7 @@ $ cp -r ./morpheus-master ./PandA-skin
     - sakai の設定ファイル `sakai.properties` は適切か
     - データベースを作り直してみる
 - 仮想環境でやっている場合はそもそも仮想環境が立ち上がっているかどうか
+
+## コースサイトを作れるようにする
+`-Dsakai.demo=true` を JAVA_OPTS に付け加えるとコースサイトを作れるようになる．
+LDAP を見られなくなることに注意してください．
