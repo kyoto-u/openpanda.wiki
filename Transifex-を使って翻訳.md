@@ -79,4 +79,20 @@ $ python tmx.py upload -mu
 `.properties` ファイルの構造は次のようになっている
 ```
 #comment
-key_0=text_0key_1=text_1 key_2=text_2
+key_0=text_0
+key_1=text_1
+key_2=text_2
+```
+`#` で始まる行はコメントである．
+`key_n` が Sakai のソースコードで参照するキーとなり，`text_n`がそのキーに対応する値となる．
+この値は ascii 文字以外はユニコードエスケープになっている．
+
+# `.po` ファイルの構造
+`.po`　ファイルの構造は次のようになっている．
+```
+#. java.acccess
+#: access/access-impl/impl/src/bundle/access.properties:1
+msgctxt "access/access -impl/impl/src/bundle/access.properties:java.acccess" msgid "Access:"
+msgstr "アクセス:"
+```
+各翻訳単位ごとに， 1 行目に `.properties` のキーに対応する文字列があり，　2　行目はその　`.properties` ファイルのソースファイル名と番号が記述されている． 3 行目の `msgctxt` は別ファイルの同じ翻訳テキストを区別するための情報である． 4 行目の `msgid` は翻訳対象となる英文である． 5 行目の `msgstr` は翻訳後の文字列である．
