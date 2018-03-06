@@ -75,4 +75,8 @@ $ python tmx.py upload -mu
 このとき Transifex で翻訳済みだったものは無視されアップロードされません(`.po` ファイルには反映されます).
 新たに翻訳したもののみが Transifex に反映されます．
 
-## 
+## `.properties` ファイルの構造
+`.properties` ファイルの構造は次のようになっている
+```
+#comment
+key_0=text_0key_1=text_1 key_2=text_2
