@@ -69,3 +69,14 @@ $ cp -r ./morpheus-master ./PandA-skin
 ## コースサイトを作れるようにする
 `-Dsakai.demo=true` を JAVA_OPTS に付け加えるとコースサイトを作れるようになる．
 LDAP を見られなくなることに注意してください．
+
+## リモートデバッグ
+```
+$ export JPDA_ADDRESS=8001
+$ export JPDA_TRANSPORT=dt_socket
+```
+を実行し tomcat を次のコマンドで実行します：
+```
+$ ./catalina.sh jpda start
+```
+次のページなども参照してください：[IntelliJ IDEAを使ってリモートデバッグ](https://qiita.com/ysksuzuki/items/7fbd27dd403cdaf9db87)
