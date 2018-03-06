@@ -92,7 +92,56 @@ key_2=text_2
 ```
 #. java.acccess
 #: access/access-impl/impl/src/bundle/access.properties:1
-msgctxt "access/access -impl/impl/src/bundle/access.properties:java.acccess" msgid "Access:"
+msgctxt "access/access -impl/impl/src/bundle/access.properties:java.acccess"
+msgid "Access:"
 msgstr "アクセス:"
 ```
-各翻訳単位ごとに， 1 行目に `.properties` のキーに対応する文字列があり，　2　行目はその　`.properties` ファイルのソースファイル名と番号が記述されている． 3 行目の `msgctxt` は別ファイルの同じ翻訳テキストを区別するための情報である． 4 行目の `msgid` は翻訳対象となる英文である． 5 行目の `msgstr` は翻訳後の文字列である．
+各翻訳単位ごとに， 1 行目に `.properties` のキーに対応する文字列があり，　2　行目はその　`.properties` ファイルのソースファイル名と番号が記述されている．
+3 行目の `msgctxt` は別ファイルの同じ翻訳テキストを区別するための情報である．
+4 行目の `msgid` は翻訳対象となる英文である． 
+5 行目の `msgstr` は翻訳後の文字列である．
+
+# Python スクリプトで翻訳
+ここでは `.po` ファイルをスクリプトを用いて編集する方法を紹介する．
+まず Python のライブラリ polib が必要なのでインストールする（l10n ツールについてくるのでそれを用いてもよい)．
+```
+$ pip install polib
+```
+例えば今，全ての「。」を全角ピリオド「．」に変換したいとする．
+まず python スクリプトファイルを作成し l10n の下に保存する．
+```
+import polib
+import tmx
+def conv( filename ) :
+  po = polib.pofile( filename )
+  flag = False
+  print( filename )
+  for e in po :
+    e.msgstr = trans( e.msgstr )
+  po.save( filename )
+
+def trans( msgstr ) :
+  return msgstr.replace(’。’, ’.’)
+
+def main() :
+  l = tmx.EnumModulesFromPo(’ja’)
+  for f in l :
+    conv( ’./ja/’ + f + ’.po’ )
+
+if __name == ’__main__’ :
+  main ()
+```
+これを以下のように実行すればよい．
+```
+$ python trans.py
+```
+生成された `.po` を `.properties` に変換するには
+```
+$ python
+>>> import l10n
+>>> import tmx
+>>> polist = tmx.EnumModulesFromPo(’ja’)
+>>> l10n.l10n( polist, True, ’ja’, True, False )
+>>> quit ()
+```
+とする．
