@@ -80,3 +80,27 @@ $ export JPDA_TRANSPORT=dt_socket
 $ ./catalina.sh jpda start
 ```
 次のページなども参照してください：[IntelliJ IDEAを使ってリモートデバッグ](https://qiita.com/ysksuzuki/items/7fbd27dd403cdaf9db87)
+
+## `.bash_profile` の例
+筆者の環境の場合，以下を `.bash_profile` に書いています．
+パスなどは環境に合わせて変更してください．
+```
+# tomcat
+export CATALINA_HOME=/opt/tomcat
+export PATH=$PATH:$CATALINA_HOME/bin
+# use java 1.8                                                                                                                                                                                   
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.0_73.jdk/Contents/Home
+export PATH=$PATH:$JAVA_HOME/bin/
+export MAVEN_OPTS="-Xms512m -Xmx1024m -Xmx1028m -XX:MaxMetaspaceSize=512m -Djava.util.Arrays.useLegacyMergeSort=true"
+export JAVA_OPTS="-server -Xms512m -Xmx2048m -XX:MaxMetaspaceSize=512m -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false -Djava.awt.headless=true -Dcom.sun.management.jmxremote"
+# maven                                                                                                                                                                                          
+export MAVEN_HOME=/opt/apache-maven-3.3.9
+export PATH=$PATH:$MAVEN_HOME/bin
+export MAVEN_OPTS='-Xms512m -Xmx1024m -XX:PermSize=256m' # -XX:MaxPermSize=512m -Djava.util.Arrays.useLegacyMergeSort=true                                                                       
+#mysql                                                                                                                                                                                           
+export MYSQL_HOME=/usr/local/mysql-5.7.12-osx10.11-x86_64
+export PATH=$PATH:$MYSQL_HOME/bin
+# for sakai remote debuging                                                                                                                                                                      
+export JPDA_ADDRESS=8001
+export JPDA_TRANSPORT=dt_socket
+```
