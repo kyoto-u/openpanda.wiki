@@ -61,6 +61,7 @@ $ cp -r ./morpheus-master ./PandA-skin
     - エラーが起きたディレクトリに行き単体でビルドしてみる
 - Tomcat の起動に失敗する
     - `$CATALINA_HOME` の値は今使おうとしている tomcat のパスになっているか
+    - ログを見てserver time zoneに関するSQLExceptionが投げられている場合、[[デフォルトのタイムゾーンを設定してみる|MySQLのデフォルトタイムゾーンの設定]]
 - 起動するがエラーページが出る
     - sakai の設定ファイル `sakai.properties` は適切か
     - データベースを作り直してみる
