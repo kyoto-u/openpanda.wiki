@@ -27,7 +27,7 @@
 # 手順
 以下、sakai11インストールガイドと同様の添字を振って順に解説していくことにします。  
 コードは全てターミナルに打ち込んでください。
-1. Javaのバージョンの確認
+## 1. Javaのバージョンの確認
 ```
 $ java -version
 ```
@@ -36,7 +36,7 @@ $ java -version
 java version "1.8.xxx"
 ```
 
-1.1.1 Javaの環境変数の設定
+### 1.1.1 Javaの環境変数の設定
 ```
 $ vi ~/.bash_profile
 ```
@@ -48,7 +48,7 @@ export PATH=$PATH:$JAVA_HOME/bin
 ```
 jdk1.8以下は自身の環境に合わせて書きかえてください。
 
-1.3 Maven 3のインストール
+## 1.3 Maven 3のインストール
 これはMacに標準でインストールされていないのですが、インストールされているかとりあえず確認
 ```
 $ mvn -version
@@ -68,7 +68,7 @@ $ brew install maven
 ```
 インストールを終えたら、`$ mvn -version`でインストールできたか確認してください。
 
-1.3.1 Mavenの環境変数の設定
+### 1.3.1 Mavenの環境変数の設定
 ```
 $ vi ~/.bash_profile
 ```
@@ -81,7 +81,7 @@ export MAVEN_OPTS='-Xms512m -Xmx1024m'
 ```
 brewコマンドでインストールした人は、/usr/local/Cellar/以下にインストールされているはずですが、他の方法でインストールされた方はmavenの存在するパスを探して書きかえてください。x.xはJava同様自身の環境にインストールしたバージョンに。
 
-1.4 Tomcat 8のインストール
+## 1.4 Tomcat 8のインストール
 [Apache Tomcat](http://tomcat.apache.org/)をインストールします。現在openpandaではTomcat 8を使うので、 [該当するページ](https://tomcat.apache.org/download-80.cgi)から、Binary DistributionsのうちCoreにあるtar.gzをクリックしてダウンロードしてください。
 
 Tomcatの環境変数の設定
@@ -95,10 +95,10 @@ $ vi ~/.bash_profile
 #export PATH=$PATH:$CATALINA_HOME/binexport PATH="/usr/local/opt/mysql@5.5/bin:$PATH"
 ```
 
-2.0 openpandaレポジトリをclone
+## 2.0 openpandaレポジトリをclone
 [これ](https://github.com/kyoto-u/openpanda.git)をcloneしてください。gitコマンドでもGitHubのサイト上でもアプリ上でも何でもいいです。
 
-3.1 データベースを作成
+## 3.1 データベースを作成
 今回ローカル環境ではMySQLを使います。[対応しているバージョン](https://confluence.sakaiproject.org/display/DOC/Sakai+11+database+support)を見ていただければ分かるように、けっこう古いです。筆者が構築した当時この中でHomebrewでインストールできるものが5.5系しかなかったのでこれを入れました。
 ```
 $ brew search mysql
@@ -109,3 +109,46 @@ $ brew install mysql@5.5
 ```
 続いて、$CATALINA_HOME/lib以下にMySQLのコネクターを入れる必要があります。当時は[mysql-connector-java-5.1.47.tar.gz](https://dev.mysql.com/downloads/connector/j/5.1.html)をダウンロードしました。Windowsのアイコンしか書いてないやんけって思うかもしれませんが、大丈夫でした。"No thanks, just start my download."っていうのをクリックすればアカウントを作ることなくダウンロードできます。  
 そしてダウンロードしたものを展開し、.jarファイルを$CATALINA_HOME/libに配置しましょう。-bin.jarじゃなくて.jarの方です。
+
+**sakai.propertiesファイルの作成**  
+本家sakai11インストールガイドで1番分かりにくいところです。どこに作成するかというと、$CATALINA_HOME/sakai以下です。まずsakaiディレクトリを作ってください。その下に書きます。中身は本家ガイドの通りです。
+``` diff
+username@javax.sql.BaseDataSource= sakaiuser //ここを自分のsqlのユーザ名に
+password@javax.sql.BaseDataSource= sakaipassword //ここを自分のsqlのパスワードに
+
+## MySQL settings
+vendor@org.sakaiproject.db.api.SqlService=mysql
+driverClassName@javax.sql.BaseDataSource=com.mysql.jdbc.Driver
+hibernate.dialect=org.hibernate.dialect.MySQL5InnoDBDialect
+url@javax.sql.BaseDataSource=jdbc:mysql://127.0.0.1:3306/sakaidatabase //ここを自分のsqlのデータベース名に?useUnicode=true&characterEncoding=UTF-8
+validationQuery@javax.sql.BaseDataSource=select 1 from DUAL
+defaultTransactionIsolationString@javax.sql.BaseDataSource=TRANSACTION_READ_COMMITTED
+```
+これだけでした。分かりにくい。
+
+**データベースの設定**   
+先ほど記入したデータベースを作成したのち、ユーザに権限を与えましょう。
+
+``` 
+$ mysql.server start
+$ mysql -u root -p
+```
+root権限で入ります。(インストールした時点ではパスワードが設定されていないので、`$ mysql -u root `で入れますね。)
+以下のようにコマンドを打ってみてください。ユーザ名、パスワード、データベース名はお好きにどうぞ。
+``` 
+mysql> create database sakaidatabase default character set utf8;
+Query OK, 1 row affected (0.00 sec)
+
+mysql> grant all on sakaidatabase.* to sakaiuser@'localhost' identified by 'sakaipassword';
+Query OK, 0 rows affected (0.00 sec
+
+mysql> grant all on sakaidatabase.* to sakaiuser@'127.0.0.1' identified by 'sakaipassword';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> flush privileges;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> quit
+```
+
+## 4.0 ビルド、デプロイした後にTomcatでSakaiを起動する
