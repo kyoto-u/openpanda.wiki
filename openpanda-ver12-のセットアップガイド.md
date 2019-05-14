@@ -18,8 +18,8 @@
 * Tomcat 8
 * mysql5.1~5.5
 * mysqlのコネクター
-* sakai.propertiers
-* .m2ファイル
+* sakai.propertiesファイル
+* settings.xmlファイル
 
 実はこんな感じに先ほど挙げたsakai11のインストールガイド以上に必要なものがあります。それに、どれをどのディレクトリに置いたらいいのか分かりませんよね。そういうところの説明があればスムーズに環境構築を終えれると思ったので、以下ではその手順を説明します。  
 * なお、筆者がMacにて環境構築を行ったため、以下はMacでの環境構築手順やディレクトリの配置となります。自分の環境と違う際はご容赦ください。*
@@ -93,6 +93,38 @@ $ vi ~/.bash_profile
 # Setting PATH for Tomcat 8.x.x
 #export CATALINA_HOME=/Users/USER_NAME/Tomcatのパス/apache-tomcat-8.x.x
 #export PATH=$PATH:$CATALINA_HOME/binexport PATH="/usr/local/opt/mysql@5.5/bin:$PATH"
+```
+
+**settings.xmlを追加**  
+ここで一旦ガイドから脱線。Tomcatの設定を終えてキリがいいので、sakaiをデプロイする際のsettingsファイルを追加しておきます。  
+場所は.m2以下。隠しファイルなので`$ ls -a`と打ち込んでもらうと出ます。無い場合は作ってください。作ったら以下のようにしてsettings.xmlも作りましょう。
+```
+$ cd .m2
+$ vi settings.xml
+```
+中身はこのままです。
+```xml:settings.xml
+<settings xmlns="http://maven.apache.org/POM/4.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                              http://maven.apache.org/xsd/settings-1.0.0.xsd">
+  <profiles>
+    <profile>
+      <id>tomcat5x</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <appserver.id>tomcat5x</appserver.id>
+        <appserver.home>${env.CATALINA_HOME}</appserver.home>
+        <maven.tomcat.home>${env.CATALINA_HOME}</maven.tomcat.home>
+        <sakai.appserver.home>${env.CATALINA_HOME}</sakai.appserver.home>
+        <surefire.reportFormat>plain</surefire.reportFormat>
+        <surefire.useFile>false</surefire.useFile>
+      </properties>
+    </profile>
+  </profiles>
+</settings>
 ```
 
 ## 2.0 openpandaレポジトリをclone
@@ -178,3 +210,5 @@ sh startup.sh
 sh shutdown.sh
 ```
 これで、http://localhost:8080/portal が開けばOK。MySQLも起動をお忘れなく。  
+# あとがき
+環境構築が終わってから書いているので序盤の詰みポイントは特にあやふやです。あとそれぞれの概念についての説明をほとんどしていないのでこれを脳死でコピペすると何にも分からないまま開発開始してしまいそう。何かあったら追記してください。
