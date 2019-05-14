@@ -1,6 +1,7 @@
 # はじめに
 このWikiを見ている方は今からopenpanda上で開発をはじめられる方だと思います。  
-[sakai11インストールガイド](https://confluence.sakaiproject.org/pages/viewpage.action?pageId=106792022#Sakai11installguide(source)-1.0InstallPrerequisites) にsakaiのインストール内容が書いてありますが、英語で色々書いてある上不親切な箇所が多くて詰まる。なるほど分からん。まずopenpanda用じゃなくてsakai用やし。  
+[sakai11インストールガイド](https://confluence.sakaiproject.org/pages/viewpage.action?pageId=106792022#Sakai11installguide(source)-1.0InstallPrerequisites) にsakaiのインストール内容が書いてありますが、英語で色々書いてある上不親切な箇所が多くて詰まる。なるほど分からん。  
+まずopenpanda用じゃなくてsakai用だがどこを変えたらいいのか。  
 というわけで、こちらにopenpanda用のセットアップガイドを作成することにしました。  
 皆さまがより早く開発に臨めるようになる一助になればと。
 
