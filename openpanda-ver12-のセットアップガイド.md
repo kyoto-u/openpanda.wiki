@@ -58,3 +58,27 @@ $ mvn -version
 Apache Maven 3.x.x
 ```
 なかったらインストール。今回はHomebrewを使用したインストール方法を例示しておきます。
+(Homebrewのインストール)
+```
+$ /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+```
+Homebrewをインストールすると、brewコマンドでmavenもインストールすることができます。
+```
+$ brew install maven
+```
+インストールを終えたら、`$ mvn -version`でインストールできたか確認してください。
+
+1.3.1 Mavenの環境変数の設定
+```
+$ vi ~/.bash_profile
+```
+Javaと同じですね。先ほど記入した下にでも追記しておいてください。
+```
+# Setting PATH for MAVEN 3.x.x
+export MAVEN_HOME=/usr/local/Cellar/maven/3.x.x
+export PATH=$PATH:$MAVEN_HOME/bin
+export MAVEN_OPTS='-Xms512m -Xmx1024m'
+```
+brewコマンドでインストールした人は、/usr/local/Cellar/以下にインストールされているはずですが、他の方法でインストールされた方はmavenの存在するパスを探して書きかえてください。x.xはJava同様自身の環境にインストールしたバージョンに。
+
+
