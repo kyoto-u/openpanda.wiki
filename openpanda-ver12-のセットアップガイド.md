@@ -22,12 +22,12 @@
 * .m2ファイル
 
 実はこんな感じに先ほど挙げたsakai11のインストールガイド以上に必要なものがあります。それに、どれをどのディレクトリに置いたらいいのか分かりませんよね。そういうところの説明があればスムーズに環境構築を終えれると思ったので、以下ではその手順を説明します。  
-なお、筆者がMacにて環境構築を行ったため、以下はMacでの環境構築手順やディレクトリの配置となります。自分の環境と違う際はご容赦ください。
+* なお、筆者がMacにて環境構築を行ったため、以下はMacでの環境構築手順やディレクトリの配置となります。自分の環境と違う際はご容赦ください。*
 
 # 手順
 以下、sakai11インストールガイドと同様の添字を振って順に解説していくことにします。  
 コードは全てターミナルに打ち込んでください。
-## 1. Javaのバージョンの確認
+## 1.1 Javaのバージョンの確認
 ```
 $ java -version
 ```
@@ -91,7 +91,7 @@ $ vi ~/.bash_profile
 同様に。
 ```
 # Setting PATH for Tomcat 8.x.x
-#export CATALINA_HOME=/Users/USER_NAME/~/apache-tomcat-8.x.x
+#export CATALINA_HOME=/Users/USER_NAME/Tomcatのパス/apache-tomcat-8.x.x
 #export PATH=$PATH:$CATALINA_HOME/binexport PATH="/usr/local/opt/mysql@5.5/bin:$PATH"
 ```
 
@@ -152,3 +152,29 @@ mysql> quit
 ```
 
 ## 4.0 ビルド、デプロイした後にTomcatでSakaiを起動する
+ここで、マスタープロジェクトをインストールします。  
+まず、openpandaレポジトリのpom.xmlファイルがある場所へ移動し、targetディレクトリを削除した後JARをローカルレポジトリにインストール。  
+コマンドはこれだけ。
+``` 
+$ cd openpandaレポジトリのパス/master
+$ mvn clean install
+```
+SUCCESSと表示されたら親ディレクトリに移動し、デプロイしましょう。
+``` 
+$ cd .. //親ディレクトリに移動
+$ mvn clean install sakai:deploy -Dmaven.tomcat.home=$CATALINA_HOME
+
+```
+コーヒーでも飲みながら気長に待ってください。SUCCESSと出たらこれで環境構築終了です！お疲れ様でした。
+
+**Tomcatの起動**  
+さあ、あとはサーバを起動して下さい。  
+起動
+```
+sh startup.sh
+```
+停止
+```
+sh shutdown.sh
+```
+これで、http://localhost:8080/portal が開けばOK。MySQLも起動をお忘れなく。  
