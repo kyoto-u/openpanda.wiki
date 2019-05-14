@@ -84,4 +84,28 @@ brewコマンドでインストールした人は、/usr/local/Cellar/以下に�
 1.4 Tomcat 8のインストール
 [Apache Tomcat](http://tomcat.apache.org/)をインストールします。現在openpandaではTomcat 8を使うので、 [該当するページ](https://tomcat.apache.org/download-80.cgi)から、Binary DistributionsのうちCoreにあるtar.gzをクリックしてダウンロードしてください。
 
-2.0　openpandaレポジトリをclone
+Tomcatの環境変数の設定
+```
+$ vi ~/.bash_profile
+```
+同様に。
+```
+# Setting PATH for Tomcat 8.x.x
+#export CATALINA_HOME=/Users/USER_NAME/~/apache-tomcat-8.x.x
+#export PATH=$PATH:$CATALINA_HOME/binexport PATH="/usr/local/opt/mysql@5.5/bin:$PATH"
+```
+
+2.0 openpandaレポジトリをclone
+[これ](https://github.com/kyoto-u/openpanda.git)をcloneしてください。gitコマンドでもGitHubのサイト上でもアプリ上でも何でもいいです。
+
+3.1 データベースを作成
+今回ローカル環境ではMySQLを使います。[対応しているバージョン](https://confluence.sakaiproject.org/display/DOC/Sakai+11+database+support)を見ていただければ分かるように、けっこう古いです。筆者が構築した当時この中でHomebrewでインストールできるものが5.5系しかなかったのでこれを入れました。
+```
+$ brew search mysql
+```
+mysql@5.5っていうのが見つかったのでこれで。
+```
+$ brew install mysql@5.5
+```
+続いて、$CATALINA_HOME/lib以下にMySQLのコネクターを入れる必要があります。当時は[mysql-connector-java-5.1.47.tar.gz](https://dev.mysql.com/downloads/connector/j/5.1.html)をダウンロードしました。Windowsのアイコンしか書いてないやんけって思うかもしれませんが、大丈夫でした。"No thanks, just start my download."っていうのをクリックすればアカウントを作ることなくダウンロードできます。  
+そしてダウンロードしたものを展開し、.jarファイルを$CATALINA_HOME/libに配置しましょう。-bin.jarじゃなくて.jarの方です。
