@@ -31,7 +31,7 @@
 ```
 $ java -version
 ```
-出力に以下のような1文が含まれていればJava1.8がインストールされています。
+出力に以下のような1文が含まれていればJava 1.8がインストールされています。
 ```
 java version "1.8.xxx"
 ```
@@ -53,7 +53,7 @@ jdk1.8以下は自身の環境に合わせて書きかえてください。
 ```
 $ mvn -version
 ```
-出力に以下のような1文が含まれていればmvn3がインストールされています。
+出力に以下のような1文が含まれていればmaven 3がインストールされています。
 ```
 Apache Maven 3.x.x
 ```
@@ -81,4 +81,7 @@ export MAVEN_OPTS='-Xms512m -Xmx1024m'
 ```
 brewコマンドでインストールした人は、/usr/local/Cellar/以下にインストールされているはずですが、他の方法でインストールされた方はmavenの存在するパスを探して書きかえてください。x.xはJava同様自身の環境にインストールしたバージョンに。
 
+1.4 Tomcat 8のインストール
+[Apache Tomcat](http://tomcat.apache.org/)をインストールします。現在openpandaではTomcat 8を使うので、 [該当するページ](https://tomcat.apache.org/download-80.cgi)から、Binary DistributionsのうちCoreにあるtar.gzをクリックしてダウンロードしてください。
 
+2.0　openpandaレポジトリをclone
