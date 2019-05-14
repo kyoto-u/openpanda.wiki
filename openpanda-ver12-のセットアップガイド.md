@@ -29,9 +29,32 @@
 コードは全てターミナルに打ち込んでください。
 1. Javaのバージョンの確認
 ```
-java -version
+$ java -version
 ```
-以下のような1文が含まれていればJava1.8がインストールされています。
+出力に以下のような1文が含まれていればJava1.8がインストールされています。
 ```
 java version "1.8.xxx"
 ```
+
+1.1.1 Javaの環境変数の設定
+```
+$ vi ~/.bash_profile
+```
+.bash_profileを書きかえるので、以下の文章を追記してください。.bash_profileが無い場合はそのまま保存して作成しましょう。
+```
+# Setting PATH for Java 1.8
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk1.8.x.x.x.jdk/Contents/Home
+export PATH=$PATH:$JAVA_HOME/bin
+```
+jdk1.8以下は自身の環境に合わせて書きかえてください。
+
+1.3 Maven 3のインストール
+これはMacに標準でインストールされていないのですが、インストールされているかとりあえず確認
+```
+$ mvn -version
+```
+出力に以下のような1文が含まれていればmvn3がインストールされています。
+```
+Apache Maven 3.x.x
+```
+なかったらインストール。今回はHomebrewを使用したインストール方法を例示しておきます。
