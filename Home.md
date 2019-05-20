@@ -20,7 +20,7 @@ $ native2ascii
 ```
 とします．
 
-**追記**
+**追記**  
 ユニコードエスケープを日本語に変換
 ```
 $ native2ascii -reverse
