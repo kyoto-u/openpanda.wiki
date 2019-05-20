@@ -19,6 +19,15 @@ $ native2ascii
 [Ctrl] + D
 ```
 とします．
+
+**追記**
+ユニコードエスケープを日本語に変換
+```
+$ native2ascii -reverse
+[ユニコードエスケープ]
+``` 
+とします.
+
 Sakai の翻訳は [Transifex](https://www.transifex.com/apereo/sakai-trunk/dashboard/) で行われています．
 Transifex を用いた翻訳ファイルの適用は [[こちら|Transifex を使って翻訳]] をご覧ください．
 
