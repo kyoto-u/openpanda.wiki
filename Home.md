@@ -45,7 +45,7 @@ mvn -o clean install sakai:deploy -DskipTests=true -Dmaven.tomcat.home=$CATALINA
 
 ## カスタムスキンの作成
 Sakai 12 ではデフォルトスキン(Morpheus)のディレクトリは `sakai/library/src/morpheus-master` です．
-例えば `PandA-skin` という名前のカスタムスキンを作成したい場合， `morpheus-master` を `PnadA-skin` という名前でコピーします．
+例えば `PandA-skin` という名前のカスタムスキンを作成したい場合， `morpheus-master` を `PandA-skin` という名前でコピーします．
 ```
 $ cd sakai/library/src
 $ cp -r ./morpheus-master ./PandA-skin
