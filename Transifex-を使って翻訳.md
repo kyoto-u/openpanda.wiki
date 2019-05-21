@@ -29,8 +29,8 @@ $ git clone git@github.com:JaSakai/l10n.git
 ## Transifex クライアントツールのインストール
 Transifex と自分の PC 間で翻訳ファイルをやり取りするためのツール tx をインストールします．
 ```
-$ pip install transifex -client
-$ pip install -upgrade transifex -client
+$ pip install transifex-client
+$ pip install -upgrade transifex-client
 ```
 
 ## 初期設定
