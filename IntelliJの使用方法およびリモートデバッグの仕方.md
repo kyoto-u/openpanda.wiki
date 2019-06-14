@@ -8,7 +8,7 @@ openpandaのソースを編集する際に、みなさんIDEを使われるこ�
 まずはIntelliJをダウンロードしてください。Community版(無償)で構いません。  
 起動すると、「IntelliJ IDEAへようこそ」と書かれたウィンドウが開くと思います。(以下、日本語化したもので説明)  
 新規プロジェクトの作成をクリックし、空のプロジェクトを選択すると、新規プロジェクトを作成する画面になると思います。
-そこで、プロジェクト名とロケーションを入力します。ともに適当で構いません。筆者は「openpanda」「/opt/IntelliJ/openpanda」にしました。
+そこで、プロジェクト名とロケーションを適当に入力します。筆者は「openpanda」「/opt/IntelliJ/openpanda」にしました。
 
 ## openpandaのインポート
 ファイル->新規->既存ソースからモジュール...を選択します。
@@ -38,12 +38,21 @@ $ catalina.sh jpda start
 ```
 でtomcatを起動させましょう。  
 tomcat起動後、IntelliJのデバックを押すと開始します。  
-コンソールに  
-Connected to the target VM, address: 'localhost:8001', transport: 'socket'  
-のような表示が表れたらokです!
-ブレークポイントを設定した箇所が実行されるように、openpandaを操作します。ブレークポイントで制御が IDE に移ります。
+コンソールに
+```
+Connected to the target VM, address: 'localhost:8001', transport: 'socket'
+```
+のような表示が表れたらokです!  
+ブレークポイントを設定した箇所が実行されるように、openpandaを操作すると、ブレークポイントで制御が IDE に移るはずです。
 Step in/Step over 等のボタンで操作してください。お疲れ様でした。
 
-## 確認：
+## 動作確認
+リモートデバッグができるようになったとは言え、どこのコードがどこの機能に対応しているのか分かりにくく、
+リモートデバッグが動いているかも判断できないことがあるかもしれません。
+そんな時に確認するための一例を示しておきます。
+
+```
 openpanda/assignment/impl/src/java/org/sakaiproject/assignment/impl/AssignmentServiceImpl.java
-の3212行にブレークポイント(赤四角)をつけてデバック開始。課題タブの提出数->全てをダウンロード->ダウンロードを押すとIntelliJに移行するはず。
+```
+の3212行、zipAttachmentsの関数定義部分ににブレークポイント(赤四角)をつけてデバッグを開始してみてください。  
+リモートデバッグが正しく動作しているなら、適当なワークサイトで、過去に出した課題の「提出数/新規」の数字の部分をクリックして、すべてダウンロードを押し、適当にチェックを入れてダウンロードを押すとIntelliJに移行します。
