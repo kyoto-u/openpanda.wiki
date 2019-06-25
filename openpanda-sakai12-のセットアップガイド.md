@@ -211,8 +211,22 @@ sh startup.sh
 sh shutdown.sh
 ```
 これで、http://localhost:8080/portal が開けばOK。MySQLも起動をお忘れなく。  
+
+### モジュールごとにビルドする
+プロジェクトは複数のモジュールから構成されていて、それらは親ディレクトリの直下にフォルダ別になって格納されています。モジュールはそのフォルダでビルドを実行することで個別にビルドすることができ、修正したモジュールのみをビルドし直すことでビルド時間が短縮できます。
+
+（例）`user`モジュールを修正したとき
+```bash
+openpanda$ cd user
+user$ mvn clean install sakai:deploy -Dmaven.tomcat.home=$CATALINA_HOME
+```
+または、`-f` オプションでpomファイルを明示的に指定することでも実現できます。
+```
+openpanda$ mvn clean install sakai:deploy -Dmaven.tomcat.home=$CATALINA_HOME -f user/pom.xml
+```
 # あとがき
 環境構築が終わってから書いているので序盤の詰みポイントは特にあやふやです。あとそれぞれの概念についての説明をほとんどしていないのでこれを脳死でコピペすると何にも分からないまま開発開始してしまいそう。何かあったら追記してください。
+
 
 # 追記：デプロイの時間短縮
 4.0のデプロイですが、下記のように書けばtestが実行されなくなるので、時間短縮できます。
