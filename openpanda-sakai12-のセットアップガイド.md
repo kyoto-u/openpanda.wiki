@@ -93,8 +93,8 @@ $ vi ~/.bash_profile
 同様に。
 ```
 # Setting PATH for Tomcat 8.x.x
-#export CATALINA_HOME=/Users/USER_NAME/Tomcatのパス/apache-tomcat-8.x.x
-#export PATH=$PATH:$CATALINA_HOME/binexport PATH="/usr/local/opt/mysql@5.5/bin:$PATH"
+export CATALINA_HOME=/Users/USER_NAME/Tomcatのパス/apache-tomcat-8.x.x
+export PATH=$PATH:$CATALINA_HOME/bin
 ```
 
 **settings.xmlを追加**  
