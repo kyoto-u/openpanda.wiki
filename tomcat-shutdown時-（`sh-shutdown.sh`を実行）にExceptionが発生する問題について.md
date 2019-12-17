@@ -16,7 +16,7 @@ Using CLASSPATH:       /opt/tomcat/bin/bootstrap.jar:/opt/tomcat/bin/tomcat-juli
 
 そのため，killコマンドを使っていた．
 
-# 解決策
+# 対処
 
 [Shutdown tomat gracefully when debugging is on](http://quonwork.blogspot.com/2014/05/shutdown-tomat-gracefully-when.html)を参考に，環境変数 `CATALINA_OPTS` を定義し， `JAVA_OPTS` と `CATALINA_OPTS` で `Dcom.sun.management.jmxremote.port` について別のポート番号を設定するようにしてみたところ問題なくシャットダウンできるようになっている
 
@@ -28,7 +28,7 @@ export JAVA_OPTS="-server -d64 -Xms1g -Xmx2g -Djava.awt.headless=true -XX:+UseCo
 JAVA_OPTS="$JAVA_OPTS -Dhttp.agent=Sakai"
 JAVA_OPTS="$JAVA_OPTS -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false"
 JAVA_OPTS="$JAVA_OPTS -Dsakai.security=$CATALINA_HOME/sakai/"
-JAVA_OPTS="$JAVA_OPTS -Duser.timezone=Asia/Tokyo" #US/Eastern"
+JAVA_OPTS="$JAVA_OPTS -Duser.timezone=Asia/Tokyo"
 JAVA_OPTS="$JAVA_OPTS -Dsakai.cookieName=SAKAI2SESSIONID"
 JAVA_OPTS="$JAVA_OPTS -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=8089 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
 
@@ -36,9 +36,11 @@ export CATALINA_OPTS="-server -d64 -Xms1g -Xmx2g -Djava.awt.headless=true -XX:+U
 CATALINA_OPTS="$CATALINA_OPTS -Dhttp.agent=Sakai"
 CATALINA_OPTS="$CATALINA_OPTS -Dorg.apache.jasper.compiler.Parser.STRICT_QUOTE_ESCAPING=false"
 CATALINA_OPTS="$CATALINA_OPTS -Dsakai.security=$CATALINA_HOME/sakai/"
-CATALINA_OPTS="$CATALINA_OPTS -Duser.timezone=Asia/Tokyo" #US/Eastern"
+CATALINA_OPTS="$CATALINA_OPTS -Duser.timezone=Asia/Tokyo"
 CATALINA_OPTS="$CATALINA_OPTS -Dsakai.cookieName=SAKAI2SESSIONID"
 CATALINA_OPTS="$CATALINA_OPTS -Dcom.sun.management.jmxremote -Dcom.sun.management.jmxremote.port=8099 -Dcom.sun.management.jmxremote.local.only=false -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
 ```
 
 （すべてのオプションが必要かはよくわからないがとりあえずポートのところ以外は同じ値を設定してみた）
+
+参考 [1.4 Install Tomcat 8 | Sakai 12 install guide (source)](https://confluence.sakaiproject.org/pages/viewpage.action?pageId=107906475#Sakai12installguide(source)-1.4InstallTomcat8tomcat-intro)
