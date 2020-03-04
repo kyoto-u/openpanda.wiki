@@ -234,3 +234,5 @@ openpanda$ mvn clean install sakai:deploy -Dmaven.tomcat.home=$CATALINA_HOME -f 
 ```
 $ mvn clean install sakai:deploy -Dmaven.tomcat.home=$CATALINA_HOME -Dmaven.test.skip=true
 ```
+
+2020.3.4：sakai19でも同様の手順でビルドできるのでタイトルを19に変更しました。
