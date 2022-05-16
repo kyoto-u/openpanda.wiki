@@ -503,7 +503,8 @@ $ mvn clean install sakai:deploy -Dmaven.test.skip=true -Dmaven.tomcat.home=/cls
 <!-- $ mvn clean install sakai:deploy -Dmaven.tomcat.home=/cls/tomcat -Dsakai.home=/cls/tomcat/sakai -Djava.net.preferIPv4Stack=true -->
 
 ### 一旦httpdを経由せずに直接tomcatの下記にアクセスする(Apacheを経由するとタイムアウトする)
-http://hogehoge.ecs.kyoto-u.ac.jp:8080/portal
+http://hogehoge.ecs.kyoto-u.ac.jp:8080/portal  
+※一時的に8080/tcpを開ける必要あり
 
 以降はこれでアクセスできる。
 https://hogehoge.ecs.kyoto-u.ac.jp/portal
