@@ -11,7 +11,7 @@ AlmaLinux8の1台でApache+Tomcat+MariaDB構成
 ```
 $ sudo dnf install java-1.8.0-openjdk-devel.x86_64
 ```
-※java-1.8.0-openjdkだとJREしか入らなくて、java-1.8.0-openjdk-develが必要
+※java-1.8.0-openjdkだとJREしか入らないが、java-1.8.0-openjdk-devel (SDK)が必要
 
 確認
 ```
