@@ -2,7 +2,7 @@
 AlmaLinux8の1台でApache+Tomcat+MariaDB構成
 
 下記は自分の環境用に適当に読み替えること。
-* ホスト名: hogehoge.ecs.kyoto-u.ac.jp ⇒
+* ホスト名: hogehoge.ecs.kyoto-u.ac.jp 
 * MariaDBのユーザー名: XXXXXXXXX
 * MariaDBのパスワード: YYYYYYYYYYYYY
 
