@@ -478,7 +478,7 @@ serverUrl=https://hogehoge.ecs.kyoto-u.ac.jp
 # Let Sakai generate database objects on startup.
 # If this is false then Sakai will NOT create tables or load default DB data on startup (it will have to be created manually)
 # DEFAULT: true (from component-manager/kernel.properties)
-auto.ddl=false
+# auto.ddl=false
 
 
 ## MySQL settings
